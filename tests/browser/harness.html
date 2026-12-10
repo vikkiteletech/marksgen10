@@ -1,0 +1,27 @@
+<!doctype html><html data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/v4.css"><link rel="stylesheet" href="/v6.css"><link rel="stylesheet" href="/v7.css"><link rel="stylesheet" href="/v8.css"></head>
+<body><main id="view" class="mainc"></main><div id="modal" hidden></div><div id="toast"></div>
+<script>
+window.__errors=[];window.addEventListener("error",e=>__errors.push(e.message));
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const today=()=>"2026-12-01";
+const calls=[];window.__calls=calls;
+window.__rpc={};
+const sb={rpc:async(n,a)=>{calls.push([n,a]);const f=window.__rpc[n];if(!f)return{data:null,error:{message:"function "+n+" does not exist"}};return f(a)},
+ auth:{getSession:async()=>({data:{session:{access_token:"t"}}})},
+ from:t=>{const q={select:()=>q,eq:()=>q,gte:()=>q,in:()=>q,order:()=>q,limit:()=>q,update:(u)=>{calls.push(["update:"+t,u]);return q},then:(r)=>r({data:[],error:null})};return q}};
+const CH=window.CH={sb,$,$$,esc:s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),S:["Mathematics","Science","Social Science"],MATT:{},
+ D:{ch:[{id:1,subject:"Mathematics",name:"Real Numbers",pos:1},{id:2,subject:"Mathematics",name:"Polynomials",pos:2},{id:3,subject:"Science",name:"Light",pos:1}],
+  quiz:[{id:1,subject:"Mathematics",chapter_id:1,level:"Easy",title:"RN Easy",counts:true},{id:2,subject:"Mathematics",chapter_id:2,level:"Easy",title:"Poly Easy",counts:true},{id:3,subject:"Science",chapter_id:3,level:"Hard",title:"Light Hard",counts:true},{id:4,subject:"Mathematics",chapter_id:null,level:"Moderate",title:"Whole maths",counts:true}],
+  mock:[],at:[],mis:[],user:{id:"u"},prof:{},vid:[],pdf:[]},
+ V:{},AF:{},A:{},I:(n)=>'<svg width="12" height="12"><title>'+n+'</title></svg>',tt:m=>{window.__toast=m;},st:(k,d)=>d,vis:()=>true,
+ chap:id=>CH.D.ch.find(c=>c.id==id),pgh:(a,b)=>"<h1>"+a+"</h1>",pcard:()=>"",bcard:()=>"",toolCard:()=>"",money:x=>x,date:x=>x,today,
+ modal:h=>{$("#modal").hidden=false;$("#modal").innerHTML='<div class="mbox">'+h+'</div>'},closeModal:()=>{$("#modal").hidden=true;$("#modal").innerHTML=""},pad:x=>x,tween:()=>{},TOOLS:{},
+ LN:{badge:(b)=>'<span class="tag">'+b+'</span>',animateBars:()=>{}},PN:{plans:()=>[],load:async()=>{},rebuild:async()=>{}},planDay:()=>"2026-12-01",who:async()=>{window.__who=(window.__who||0)+1}};
+window.ENG={add:(d,n)=>{const x=new Date(d+"T00:00:00Z");x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)},reason:m=>"because",patterns:()=>[],diff:()=>0,dow:()=>0};
+document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(t){const f=CH.A[t.dataset.act];if(f)f(t.dataset.a,t)}});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.act){const f=CH.A[t.dataset.act];if(f)f(t.dataset.a,t)}});
+</script>
+<script src="/ytparse.js"></script>
+<script src="/insight.js"></script>
+</body></html>
