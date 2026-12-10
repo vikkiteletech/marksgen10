@@ -1,0 +1,58 @@
+/* ConceptHub v9.5: guest mode */
+/* grey, locked cards */
+.gl{position:relative;cursor:pointer}
+.gl>*:not(.gl-pill){filter:grayscale(1);opacity:.5;transition:opacity .2s}
+.gl:hover>*:not(.gl-pill){opacity:.68}
+.gl-pill{position:absolute;top:10px;right:10px;z-index:3;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--card,#fff);color:var(--tx,#1b2340);border:1px solid var(--ln,rgba(0,0,0,.14));box-shadow:0 2px 8px rgba(0,0,0,.12);pointer-events:none}
+.gl-pill .ic{opacity:.8}
+.simple-chapter-row.gl,.crow.gl,details.qch.gl{position:relative}
+.simple-chapter-row.gl .gl-pill,.crow.gl .gl-pill,details.qch.gl .gl-pill{top:50%;transform:translateY(-50%);right:44px}
+
+/* sidebar and bottom bar: locked tabs */
+.si.gl-nav{opacity:.6}
+.si .gl-lk{margin-left:auto;display:inline-flex;opacity:.8;font-style:normal}
+.bt a.gl-nav{opacity:.55}
+.gl-side{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--ln,rgba(0,0,0,.12));border-radius:14px;background:var(--card,#fff)}
+.gl-side small{color:var(--mut,#667)}
+.gl-side .btn.wide,.wide{width:100%;justify-content:center}
+.gl-tl,.gl-ts{white-space:nowrap}
+@media (max-width:520px){.gl-tl{display:none}}
+
+/* login / sign-up pop-up */
+.gm-auth{display:flex;flex-direction:column;gap:12px;max-width:420px;margin:0 auto;animation:gmIn .25s ease both}
+.gm-auth h2{margin:0;font-size:1.35rem}
+.gm-auth p{margin:0}
+.gm-ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--pri-s,rgba(37,71,208,.12));color:var(--pri,#2547d0)}
+.gm-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--bg2,rgba(0,0,0,.06))}
+.gm-tabs button{border:0;background:transparent;padding:9px;border-radius:9px;font-weight:700;color:inherit;cursor:pointer}
+.gm-tabs button.on{background:var(--card,#fff);box-shadow:0 1px 6px rgba(0,0,0,.14)}
+.gm-auth .gbtn{display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.gm-auth .or{display:flex;align-items:center;gap:10px;color:var(--mut,#667);font-size:12px}
+.gm-auth .or:before,.gm-auth .or:after{content:"";flex:1;height:1px;background:var(--ln,rgba(0,0,0,.14))}
+.gm-auth .fg{display:flex;flex-direction:column;gap:5px}
+.gm-auth .fg label{font-size:12.5px;font-weight:600}
+.gm-auth .ctr{text-align:center}
+@keyframes gmIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* locked pages: grey preview with a floating card */
+.gl-page{position:relative;min-height:72vh}
+.gl-preview{display:flex;flex-direction:column;gap:14px;filter:grayscale(1) blur(2px);opacity:.5;pointer-events:none;user-select:none}
+.gl-box{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px;border:1px solid var(--ln,rgba(0,0,0,.12));background:var(--card,#fff)}
+.gl-row{display:flex;align-items:center;gap:12px}
+.gl-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gl-grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gl-sk{display:block;border-radius:8px;background:linear-gradient(90deg,rgba(120,125,150,.22),rgba(120,125,150,.38),rgba(120,125,150,.22));background-size:200% 100%;animation:glSh 1.6s linear infinite}
+.gl-bars{flex-direction:row;align-items:flex-end;height:170px}.gl-bars .gl-sk{flex:1}
+@keyframes glSh{to{background-position:-200% 0}}
+.gl-float{position:absolute;left:50%;top:70px;transform:translateX(-50%);width:min(440px,92%);display:flex;flex-direction:column;gap:12px;padding:26px 24px;text-align:left;box-shadow:0 24px 70px rgba(10,20,60,.28);animation:glUp .35s ease both;z-index:5}
+.gl-float h2{margin:0}.gl-float p{margin:0}
+.gl-x{position:absolute;top:10px;right:10px}
+.gl-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.gl-list li{display:flex;gap:8px;align-items:center}.gl-list .ic{color:var(--ok,#1a9d5a)}
+.gl-btns .btn{flex:1;justify-content:center}
+@keyframes glUp{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (max-width:700px){.gl-grid3,.gl-grid4{grid-template-columns:1fr 1fr}.gl-float{top:30px;padding:22px 18px}}
+@media (prefers-reduced-motion:reduce){.gl-sk,.gm-auth,.gl-float{animation:none}}
+#gmb{display:flex;flex-direction:column;gap:12px}
+/* the WhatsApp pop-up's own layer used to sit on top of its cross, so the cross could not be tapped */
+.mbox:has(.whatsapp-gate)>.mx{z-index:20;position:absolute}

@@ -1,0 +1,34 @@
+NOTE: v8.1 adds supabase/08_v8_1_operational_day_and_security.sql on top of this. See UPDATE-v8.1.md.
+
+ConceptHub v8: what changed and what you must do
+
+DATABASE (required, once):
+  Supabase -> SQL Editor -> paste supabase/07_planner_8am_next_day.sql -> Run.
+  It moves the planner-day end to 8:00 AM and adds the "plan tomorrow after 4 AM" quota functions.
+  No other table or column changes.
+
+PLANNER
+- Only Maths, Science and Social Science are planned. Onboarding asks only these three.
+- Practice (PYQ, sample), quizzes, mocks and every revision wait until that chapter's theory is finished.
+- Sessions use their natural length (a 45 min one-shot stays 45 min). If it does not fit the day, it is cut:
+  part today, rest tomorrow. Finished minutes are remembered, so a rebuild never repeats them.
+- The 3-day auto-delete is gone. If nothing was done for 3 days (or under 30% done), the planner asks:
+  "Update my progress and rebuild" (pre-filled check-in of chapters, theory, PYQs, sample papers) or "Stick with the current plan".
+- The repeated "Re-plan remaining" button is removed. Re-planning happens when you press the main plan button.
+- Plan settings: exam-date block and study start time removed. The header button is now "Show exam dates".
+- Planner day ends at 8:00 AM. From 4:00 AM the next day's plan can be generated; it opens at 8:00 AM.
+- Calendar is a full screen view: start time per task (end time follows from ideal length), Auto-fit, drag and drop, edit sheet,
+  times after midnight up to 8 AM, reminder card with Start / In 15 min / 30 min / 1 hour (same day only).
+  Extra time or finishing early updates the calendar block.
+- Playlists show total length and about how many days they take at the student's hours.
+
+ADMIN
+- Upload file: many PDFs at once, drag and drop, titles from file names, page count read from the PDF, checks for PYQ year and chapter.
+- Videos: playlist length in hours + minutes (required for playlists), "Set length" to fix old ones.
+- Quizzes / Mocks: coverage table per chapter, "Create all missing sets", add one question by hand, edit a question, edit title/time/level, CSV template.
+
+QUIZ AND MOCK PLAYER
+- Bigger layout, mark-for-review, keyboard (A-D, arrows, F), progress restored after refresh, submit review dialog,
+  review filter (all / wrong / right), mobile bottom bar.
+
+FIXES: duplicated sidebar groups (AI tools, Help) removed. AI text results now use the full width in columns.

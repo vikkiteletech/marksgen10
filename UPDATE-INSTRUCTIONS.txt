@@ -1,0 +1,6 @@
+ConceptHub v7.2 update
+1. Replace repo files with this ZIP (keep your config.js), commit, push.
+2. Supabase -> SQL Editor: run supabase/06_written_answers_and_import.sql once.
+3. Vercel -> Environment Variables: make sure SUPABASE_SERVICE_ROLE_KEY is set (required now). Redeploy.
+4. Hard-refresh (Ctrl+Shift+R).
+See README "v7.2".

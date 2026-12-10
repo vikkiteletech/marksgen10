@@ -1,0 +1,9 @@
+/* Christmas lights around the UPI QR (see xmas.js). The lights are drawn on two canvases, one under and one over the white frame. */
+.xl{position:relative;width:var(--xl-box);height:var(--xl-box);flex:none;isolation:isolate;margin:-6px;touch-action:pan-y}
+.xl-card{position:absolute;left:var(--xl-m);top:var(--xl-m);width:var(--xl-card);height:var(--xl-card);box-sizing:border-box;padding:var(--xl-pad);z-index:1;
+  background:#fff;border-radius:18px;box-shadow:0 0 0 1px rgba(0,0,0,.1),inset 0 0 0 1.5px #fff,inset 0 0 0 2.5px rgba(0,0,0,.06),0 14px 30px rgba(0,0,0,.28)}
+.xl-card .qr{display:block;width:100%;height:100%;margin:0;border:0;border-radius:4px;background:#fff}
+.xl-cv{position:absolute;left:calc(-1*var(--xl-x));top:calc(-1*var(--xl-x));width:calc(var(--xl-box) + 2*var(--xl-x));height:calc(var(--xl-box) + 2*var(--xl-x));pointer-events:none}
+.xl-back{z-index:0}.xl-front{z-index:2}
+[data-theme=dark] .xl-card{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 14px 34px rgba(0,0,0,.6)}
+.card.inner .row.top .xl{align-self:center}

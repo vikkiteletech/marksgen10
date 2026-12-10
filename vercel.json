@@ -1,0 +1,89 @@
+{
+  "regions": [
+    "bom1"
+  ],
+  "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/((?!api/).*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=60, stale-while-revalidate=3600"
+        }
+      ]
+    }
+  ],
+  "functions": {
+    "api/ai.js": {
+      "maxDuration": 60,
+      "includeFiles": "data/**"
+    },
+    "api/tg-webhook.js": {
+      "maxDuration": 60
+    },
+    "api/tg-cron.js": {
+      "maxDuration": 60
+    },
+    "api/tg-auth.js": {
+      "maxDuration": 30
+    },
+    "api/seo.js": {
+      "maxDuration": 15,
+      "includeFiles": "app.html"
+    },
+    "api/sitemap.js": {
+      "maxDuration": 15
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/sitemap.xsl",
+      "destination": "/api/sitemap?t=xsl"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/api/sitemap?t=robots"
+    },
+    {
+      "source": "/:file(sitemap[-_a-z0-9]*\\.xml)",
+      "destination": "/api/sitemap?f=:file"
+    },
+    {
+      "source": "/blog",
+      "destination": "/api/seo?p=blog"
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/api/seo?p=blog/:path*"
+    },
+    {
+      "source": "/study-material",
+      "destination": "/api/seo?p=study-material"
+    },
+    {
+      "source": "/study-material/:path*",
+      "destination": "/api/seo?p=study-material/:path*"
+    },
+    {
+      "source": "/cbse",
+      "destination": "/api/seo?p=cbse"
+    },
+    {
+      "source": "/cbse/:path*",
+      "destination": "/api/seo?p=cbse/:path*"
+    },
+    {
+      "source": "/ai-tools",
+      "destination": "/api/seo?p=ai-tools"
+    },
+    {
+      "source": "/ai-tools/:path*",
+      "destination": "/api/seo?p=ai-tools/:path*"
+    },
+    {
+      "source": "/:page(about|contact|privacy|terms|refund|video-lessons|previous-year-questions|chapter-analysis|topic-wise-analysis|quizzes|mock-tests)",
+      "destination": "/api/seo?p=:page"
+    }
+  ]
+}
